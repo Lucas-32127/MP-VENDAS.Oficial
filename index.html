@@ -41,30 +41,31 @@
             line-height: 1.45;
         }
 
-        /* Barra Superior Limpa e Profissional */
         header {
             background: var(--navy);
             color: #ffffff;
-            padding: 13px 16px;
+            padding: 12px 14px;
             position: sticky;
             top: 0;
             z-index: 100;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
+            flex-shrink: 0;
         }
 
         .brand-mark {
             width: 36px;
             height: 36px;
+            min-width: 36px;
             border-radius: 10px;
             background: linear-gradient(135deg, var(--blue-bright), var(--gold));
             display: flex;
@@ -76,16 +77,18 @@
         }
 
         .brand-text h1 {
-            font-size: 1.04rem;
+            font-size: 0.98rem;
             font-weight: 800;
             letter-spacing: -0.2px;
-            line-height: 1.1;
+            line-height: 1.15;
+            white-space: nowrap;
         }
 
         .brand-text span {
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             color: #94a3b8;
             display: block;
+            white-space: nowrap;
         }
 
         .nav-btns {
@@ -93,18 +96,20 @@
             gap: 5px;
             flex-wrap: wrap;
             justify-content: flex-end;
+            align-items: center;
         }
 
         .nav-btns button {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #f8fafc;
-            padding: 6px 9px;
+            padding: 6px 8px;
             border-radius: 9px;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
         .nav-btns button.active {
@@ -113,7 +118,90 @@
             color: #ffffff;
         }
 
-        /* Banner Principal Equilibrado */
+        .demo-video-box {
+            margin: 14px 16px 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .demo-video-header {
+            padding: 10px 14px;
+            background: var(--navy);
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .demo-video-player {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #0f172a;
+        }
+
+        .demo-video-caption {
+            padding: 9px 14px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            background: #f8fafc;
+        }
+
+        .voice-toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .voice-btn {
+            background: #eff6ff;
+            color: var(--blue);
+            border: 1px solid #bfdbfe;
+            padding: 7px 11px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .voice-btn.recording {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .msg-speak-btn {
+            margin-top: 6px;
+            background: #f1f5f9;
+            color: var(--navy);
+            border: 1px solid #cbd5e1;
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .lower-logo-badge {
+            margin: 18px 16px 8px;
+            padding: 12px 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .hero {
             margin: 14px 16px 10px;
             background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 60%, var(--blue) 100%);
@@ -161,7 +249,6 @@
             border-radius: 8px;
         }
 
-        /* Barra de Pesquisa e Categorias */
         .search-wrap {
             padding: 6px 16px 8px;
         }
@@ -212,7 +299,6 @@
             border-color: var(--navy);
         }
 
-        /* Grelha de Produtos */
         .section-title {
             padding: 2px 16px 10px;
             font-size: 0.98rem;
@@ -343,7 +429,6 @@
             cursor: pointer;
         }
 
-        /* Secções */
         .section {
             display: none;
         }
@@ -509,7 +594,6 @@
             display: none;
         }
 
-        /* Assistente IA */
         .chat-box {
             display: flex;
             flex-direction: column;
@@ -586,7 +670,6 @@
             cursor: pointer;
         }
 
-        /* Secção do Criador do APK / Soluções Digitais */
         .creator-card {
             background: linear-gradient(145deg, var(--navy) 0%, var(--navy-soft) 100%);
             color: #ffffff;
@@ -624,7 +707,6 @@
             color: var(--text);
         }
 
-        /* Modal Simples de Detalhes do Produto */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -660,7 +742,43 @@
             padding: 16px;
         }
 
-        /* Barra Inferior Fixa do Carrinho na Loja */
+        .side-float-actions {
+            position: fixed;
+            left: 14px;
+            right: 14px;
+            bottom: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 95;
+        }
+
+        .side-float-btn {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 13px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+        }
+
+        .side-float-wa {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .side-float-ai {
+            background: var(--blue-bright);
+            color: #ffffff;
+        }
+
         .floating-cart {
             position: fixed;
             left: 14px;
@@ -710,8 +828,18 @@
     </div>
 </header>
 
-<!-- SECÇÃO DA LOJA -->
 <div id="loja" class="section active">
+    <div class="demo-video-box">
+        <div class="demo-video-header">
+            <span>▶ Demo de Compras — MP Vendas</span>
+            <span style="color:#fbbf24;">APK & Loja</span>
+        </div>
+        <video class="demo-video-player" controls autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600">
+            <source src="demo-compras.mp4" type="video/mp4">
+        </video>
+        <div class="demo-video-caption">Veja como navegar no catálogo, adicionar ao carrinho, calcular entrega e enviar pedido no WhatsApp.</div>
+    </div>
+
     <div class="hero">
         <div class="hero-tag">Loja Online & Aplicativo Android</div>
         <h2>Compre com Rapidez na MP Vendas</h2>
@@ -742,12 +870,25 @@
 
     <div class="products-grid" id="products-list"></div>
 
-    <div style="margin: 18px 16px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+    <div class="lower-logo-badge">
+        <div class="brand-mark">MP</div>
+        <div>
+            <div style="font-size:0.86rem;font-weight:800;color:var(--navy);">MP Vendas — Catálogo Oficial</div>
+            <div style="font-size:0.74rem;color:var(--muted);">Experiência rápida no telemóvel e no WhatsApp</div>
+        </div>
+    </div>
+
+    <div style="margin: 12px 16px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
         <div>
             <div style="font-size: 0.85rem; font-weight: 800; color: #0f172a;">Atendimento MP Vendas</div>
             <div style="font-size: 0.78rem; color: #64748b;">WhatsApp: +244 976 234 420</div>
         </div>
         <a href="https://wa.me/244976234420?text=Ol%C3%A1%20MP%20Vendas!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" style="background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;">WhatsApp</a>
+    </div>
+
+    <div class="side-float-actions">
+        <a class="side-float-btn side-float-wa" href="https://wa.me/244976234420?text=Ol%C3%A1%20MP%20Vendas!%20Gostaria%20de%20atendimento." target="_blank">💬 WhatsApp</a>
+        <button type="button" class="side-float-btn side-float-ai" onclick="showSection('ia', document.getElementById('btn-ia'))">🤖 IA</button>
     </div>
 
     <div class="floating-cart" onclick="showSection('carrinho', document.getElementById('btn-carrinho'))">
@@ -759,7 +900,6 @@
     </div>
 </div>
 
-<!-- SECÇÃO DO CARRINHO -->
 <div id="carrinho" class="section">
     <div class="container">
         <div class="box">
@@ -800,7 +940,6 @@
     </div>
 </div>
 
-<!-- SECÇÃO DO ASSISTENTE IA -->
 <div id="ia" class="section">
     <div class="container">
         <div class="box">
@@ -816,18 +955,25 @@
             </div>
 
             <div id="ai-chat-box" class="chat-box">
-                <div class="msg msg-bot">Olá! Como posso ajudar na MP Vendas? Pode perguntar sobre produtos, preços, taxas de entrega ou atendimento.</div>
+                <div class="msg msg-bot">
+                    <div style="font-size:0.72rem;font-weight:800;opacity:0.85;margin-bottom:4px;">🤖 Assistente MP Vendas</div>
+                    <div>Olá! Como posso ajudar na MP Vendas? Pode perguntar sobre produtos, preços, taxas de entrega ou atendimento.</div>
+                    <button type="button" class="msg-speak-btn" onclick="speakText('Olá! Como posso ajudar na MP Vendas? Pode perguntar sobre produtos, preços, taxas de entrega ou atendimento.')">🔊 Ouvir</button>
+                </div>
             </div>
 
             <div class="chat-input-row">
-                <input type="text" id="ai-input" placeholder="Escreva a sua pergunta..." onkeydown="if(event.key==='Enter') askAI()">
+                <input type="text" id="ai-input" placeholder="Escreva ou fale a sua pergunta..." onkeydown="if(event.key==='Enter') askAI()">
                 <button onclick="askAI()">Enviar</button>
+            </div>
+            <div class="voice-toolbar">
+                <button type="button" class="voice-btn" id="btn-mic" onclick="toggleVoiceInput()">🎤 Falar com a IA</button>
+                <button type="button" class="voice-btn" id="btn-auto-voice" onclick="toggleAutoVoice()">🔊 Voz Automática: Ligada</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- SECÇÃO DO CRIADOR DO APK (CAPTAÇÃO DE NOVOS CLIENTES) -->
 <div id="criador" class="section">
     <div class="container">
         <div class="creator-card">
@@ -847,7 +993,6 @@
     </div>
 </div>
 
-<!-- SECÇÃO DE AUTENTICAÇÃO DO ADM -->
 <div id="adm-login" class="section">
     <div class="container">
         <div class="box">
@@ -872,7 +1017,6 @@
     </div>
 </div>
 
-<!-- SECÇÃO PAINEL ADMINISTRATIVO -->
 <div id="adm" class="section">
     <div class="container">
         <div class="box">
@@ -942,7 +1086,6 @@
     </div>
 </div>
 
-<!-- MODAL DE DETALHES DO PRODUTO -->
 <div id="product-modal" class="modal-backdrop" onclick="if(event.target===this) closeProductModal()">
     <div class="modal-card">
         <img id="modal-img" src="" alt="Detalhe do produto">
@@ -968,7 +1111,6 @@
         window.open(`https://wa.me/${CREATOR_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
 
-    // E-mail inicial: admin@mpvendas.com | Senha inicial: MP@Vendas2026#
     const DEFAULT_EMAIL_HASH = "598c070954f72f492ad5fc3c9551b8daaeab3e3336b458807785d8b59b297075";
     const DEFAULT_PASS_HASH  = "a078125eaebb1a637461eb3b6b31cb86115c585a25cc6a4d46e57a21548aba1b";
     const SALT = "MP_VENDAS_SEC_SALT_2026";
@@ -1309,11 +1451,95 @@
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
 
+    let autoVoiceEnabled = true;
+
+    function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "pt-PT";
+        utter.rate = 1.0;
+        window.speechSynthesis.speak(utter);
+    }
+
+    function toggleAutoVoice() {
+        autoVoiceEnabled = !autoVoiceEnabled;
+        const btn = document.getElementById("btn-auto-voice");
+        if (btn) {
+            btn.textContent = autoVoiceEnabled ? "🔊 Voz Automática: Ligada" : "🔇 Voz Automática: Desligada";
+        }
+    }
+
+    function toggleVoiceInput() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            return alert("O reconhecimento de voz não é suportado neste navegador.");
+        }
+        const btn = document.getElementById("btn-mic");
+        const rec = new SpeechRecognition();
+        rec.lang = "pt-PT";
+        rec.interimResults = false;
+        btn.classList.add("recording");
+        btn.textContent = "⏺ A ouvir...";
+
+        rec.onresult = (event) => {
+            const spoken = event.results[0][0].transcript;
+            document.getElementById("ai-input").value = spoken;
+            askAI();
+        };
+        rec.onerror = () => {
+            alert("Não foi possível capturar o áudio. Tente novamente.");
+        };
+        rec.onend = () => {
+            btn.classList.remove("recording");
+            btn.textContent = "🎤 Falar com a IA";
+        };
+        rec.start();
+    }
+
+    function getMessageTypeIcon(text, sender) {
+        if (sender === "user") return "🧑";
+        const t = String(text).toLowerCase();
+        if (t.includes("kz") || t.includes("preço") || t.includes("preco") || t.includes("produtos disponíveis")) return "🏷️";
+        if (t.includes("entrega") || t.includes("taxa") || t.includes("zona")) return "🚚";
+        if (t.includes("whatsapp") || t.includes("+244")) return "📲";
+        if (t.includes("não consegui") || t.includes("não foi possível")) return "⚠️";
+        return "🤖";
+    }
+
     function appendChatMessage(text, sender) {
         const box = document.getElementById("ai-chat-box");
         const div = document.createElement("div");
         div.className = `msg msg-${sender}`;
-        div.textContent = text;
+
+        const icon = getMessageTypeIcon(text, sender);
+        const label = sender === "user" ? "Cliente" : "Assistente MP Vendas";
+
+        const headerRow = document.createElement("div");
+        headerRow.style.fontSize = "0.72rem";
+        headerRow.style.fontWeight = "800";
+        headerRow.style.opacity = "0.85";
+        headerRow.style.marginBottom = "4px";
+        headerRow.textContent = `${icon} ${label}`;
+        div.appendChild(headerRow);
+
+        const textNode = document.createElement("div");
+        textNode.textContent = text;
+        div.appendChild(textNode);
+
+        if (sender === "bot") {
+            const speakBtn = document.createElement("button");
+            speakBtn.type = "button";
+            speakBtn.className = "msg-speak-btn";
+            speakBtn.textContent = "🔊 Ouvir";
+            speakBtn.onclick = () => speakText(text);
+            div.appendChild(speakBtn);
+
+            if (autoVoiceEnabled) {
+                speakText(text);
+            }
+        }
+
         box.appendChild(div);
         box.scrollTop = box.scrollHeight;
         return div;
@@ -1386,9 +1612,13 @@
                     })
                 });
                 const data = await res.json();
-                loadingMsg.textContent = data.reply || "Não foi possível obter uma resposta agora.";
+                const reply = data.reply || "Não foi possível obter uma resposta agora.";
+                loadingMsg.querySelector("div:nth-child(2)").textContent = reply;
+                if (autoVoiceEnabled) speakText(reply);
             } catch (err) {
-                loadingMsg.textContent = "Não consegui ligar ao serviço externo agora. Para pedidos, contacte o WhatsApp +244 976 234 420.";
+                const fallback = "Não consegui ligar ao serviço externo agora. Para pedidos, contacte o WhatsApp +244 976 234 420.";
+                loadingMsg.querySelector("div:nth-child(2)").textContent = fallback;
+                if (autoVoiceEnabled) speakText(fallback);
             }
             return;
         }
