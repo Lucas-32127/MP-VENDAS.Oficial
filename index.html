@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <title>MP Vendas — Loja Online & Assistente IA</title>
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-soft: #1e293b;
+            --blue: #1d4ed8;
+            --blue-bright: #2563eb;
+            --gold: #f59e0b;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 90px;
+            line-height: 1.45;
+        }
+
+        /* Demo Interativa 3D no Topo */
+        .demo-3d-box {
+            margin: 14px 16px 8px;
+            background: linear-gradient(145deg, #0b1120 0%, #172554 60%, #1d4ed8 100%);
+            border: 1px solid rgba(147, 197, 253, 0.25);
+            border-radius: 18px;
+            padding: 16px;
+            color: #ffffff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+        }
+
+        .demo-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .demo-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .demo-timer {
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+
+        .demo-stage {
+            position: relative;
+            background: radial-gradient(circle at 50% 25%, rgba(59, 130, 246, 0.28), rgba(15, 23, 42, 0.92));
+            border-radius: 14px;
+            padding: 18px 14px;
+            min-height: 156px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            perspective: 700px;
+        }
+
+        .characters-3d {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0 10px;
+            transform-style: preserve-3d;
+        }
+
+        .avatar-3d {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            padding: 10px 12px;
+            text-align: center;
+            min-width: 112px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        .avatar-3d.active-step {
+            transform: translateY(-4px) rotateY(8deg) scale(1.03);
+            box-shadow: 0 14px 26px rgba(37, 99, 235, 0.45);
+            border-color: #93c5fd;
+        }
+
+        .avatar-icon {
+            font-size: 1.7rem;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .avatar-role {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .avatar-action {
+            font-size: 0.68rem;
+            color: #bfdbfe;
+            margin-top: 2px;
+        }
+
+        .demo-caption {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.8rem;
+            color: #f1f5f9;
+            text-align: center;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .demo-btn {
+            flex: 1;
+            background: var(--blue-bright);
+            color: #ffffff;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .demo-btn.secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        /* Barra Superior Profissional */
+        header {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--blue-bright), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.95rem;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.68rem;
+            color: #94a3b8;
+            display: block;
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-btns button {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f8fafc;
+            padding: 6px 9px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btns button.active {
+            background: var(--blue-bright);
+            border-color: var(--blue-bright);
+            color: #ffffff;
+        }
+
+        /* Hero / Banner Promocional */
+        .hero {
+            margin: 14px 16px 10px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 55%, var(--blue) 100%);
+            color: #ffffff;
+            padding: 22px 18px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(29, 78, 216, 0.18);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.18);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .hero h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero p {
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            margin-bottom: 14px;
+        }
+
+        .trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .trust-pill {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        /* Barra de Pesquisa e Categorias */
+        .search-wrap {
+            padding: 6px 16px 10px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 0.9rem;
+            color: var(--text);
+            outline: none;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .search-input:focus {
+            border-color: var(--blue-bright);
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 16px 14px;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 15px;
+            border-radius: 999px;
+            white-space: nowrap;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cat-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+
+        /* Grelha de Produtos */
+        .section-title {
+            padding: 0 16px 10px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title span {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img-wrap {
+            position: relative;
+            background: #e2e8f0;
+            height: 142px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-body {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-price {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--blue);
+            margin-top: auto;
+            margin-bottom: 10px;
+        }
+
+        .add-btn {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 9px 10px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .add-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Secções */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .container {
+            padding: 16px;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .box {
+            background: var(--surface);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            margin-bottom: 16px;
+        }
+
+        .box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .box h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--navy-soft);
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: #ffffff;
+            color: var(--text);
+        }
+
+        .btn-primary {
+            background: var(--blue-bright);
+            color: #ffffff;
+            border: none;
+            padding: 13px;
+            width: 100%;
+            border-radius: 11px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background: var(--success);
+            margin-top: 12px;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--navy);
+            border: none;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.88rem;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 900;
+            font-size: 1.12rem;
+            color: var(--navy);
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .auth-status {
+            font-size: 0.8rem;
+            color: var(--success);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .security-banner {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Assistente IA */
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+
+        .msg {
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            max-width: 88%;
+            white-space: pre-line;
+        }
+
+        .msg-bot {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            color: var(--text);
+            align-self: flex-start;
+        }
+
+        .msg-user {
+            background: var(--blue-bright);
+            color: #ffffff;
+            align-self: flex-end;
+            font-weight: 600;
+        }
+
+        .quick-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .quick-chip {
+            background: #eff6ff;
+            color: var(--blue);
+            border: 1px solid #bfdbfe;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input-row input {
+            flex: 1;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .chat-input-row button {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 0 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Barra Inferior Fixa do Carrinho na Loja */
+        .floating-cart {
+            position: fixed;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            background: var(--navy);
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+            z-index: 90;
+            cursor: pointer;
+        }
+
+        .floating-cart strong {
+            font-size: 0.92rem;
+        }
+
+        .floating-cart span {
+            background: var(--blue-bright);
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-mark">MP</div>
+        <div class="brand-text">
+            <h1>MP Vendas</h1>
+            <span>Catálogo & IA</span>
+        </div>
+    </div>
+    <div class="nav-btns">
+        <button id="btn-loja" class="active" onclick="showSection('loja', this)">Loja</button>
+        <button id="btn-carrinho" onclick="showSection('carrinho', this)">Carrinho (<span id="cart-count">0</span>)</button>
+        <button id="btn-ia" onclick="showSection('ia', this)">IA</button>
+        <button id="btn-adm" onclick="accessAdmin(this)">ADM</button>
+    </div>
+</header>
+
+<!-- SECÇÃO DA LOJA -->
+<div id="loja" class="section active">
+    <!-- DEMO INTERATIVA 3D NO TOPO (30s) -->
+    <div class="demo-3d-box" id="top-3d-demo">
+        <div class="demo-top-bar">
+            <span class="demo-badge">Demo 3D • Compra na MP Vendas</span>
+            <span class="demo-timer" id="demo-timer-label">00s / 30s</span>
+        </div>
+
+        <div class="demo-stage">
+            <div class="characters-3d">
+                <div class="avatar-3d active-step" id="char-cliente">
+                    <div class="avatar-icon">🛍️</div>
+                    <div class="avatar-role">Cliente 3D</div>
+                    <div class="avatar-action" id="action-cliente">Escolhe produto</div>
+                </div>
+                <div class="avatar-3d" id="char-loja">
+                    <div class="avatar-icon">📦</div>
+                    <div class="avatar-role">MP Vendas</div>
+                    <div class="avatar-action" id="action-loja">Prepara pedido</div>
+                </div>
+            </div>
+
+            <div class="demo-caption" id="demo-caption-text">
+                Passo 1: O cliente explora o catálogo da MP Vendas e adiciona o produto ao carrinho.
+            </div>
+        </div>
+
+        <div class="demo-controls">
+            <button class="demo-btn" id="btn-toggle-demo" onclick="toggleDemo3D()">Pausar Demo</button>
+            <button class="demo-btn secondary" onclick="restartDemo3D()">Reiniciar 30s</button>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-tag">Novidades Diárias</div>
+        <h2>Compre com Rapidez na MP Vendas</h2>
+        <p>Produtos selecionados, preços claros e entrega calculada por zona.</p>
+        <div class="trust-row">
+            <div class="trust-pill">✓ Pedido direto no WhatsApp</div>
+            <div class="trust-pill">✓ Taxa de entrega transparente</div>
+            <div class="trust-pill">✓ Assistente IA integrado</div>
+        </div>
+    </div>
+
+    <div class="search-wrap">
+        <input type="search" id="search-input" class="search-input" oninput="renderProducts()" placeholder="Pesquisar produto na MP Vendas...">
+    </div>
+
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterProducts('Todos', this)">Todos</button>
+        <button class="cat-btn" onclick="filterProducts('Novidades', this)">Novidades</button>
+        <button class="cat-btn" onclick="filterProducts('Eletrónicos', this)">Eletrónicos</button>
+        <button class="cat-btn" onclick="filterProducts('Moda', this)">Moda</button>
+        <button class="cat-btn" onclick="filterProducts('Casa', this)">Casa</button>
+    </div>
+
+    <div class="section-title">
+        Destaques do Catálogo
+        <span id="products-count-label">0 itens</span>
+    </div>
+
+    <div class="products-grid" id="products-list"></div>
+
+    <div style="margin: 18px 16px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <div>
+            <div style="font-size: 0.85rem; font-weight: 800; color: #0f172a;">Atendimento MP Vendas</div>
+            <div style="font-size: 0.78rem; color: #64748b;">WhatsApp: +244 976 234 420</div>
+        </div>
+        <a href="https://wa.me/244976234420?text=Ol%C3%A1%20MP%20Vendas!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" style="background: #15803d; color: #ffffff; text-decoration: none; padding: 8px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; white-space: nowrap;">Falar no WhatsApp</a>
+    </div>
+
+    <div class="floating-cart" onclick="showSection('carrinho', document.getElementById('btn-carrinho'))">
+        <div>
+            <div style="font-size:0.72rem;color:#94a3b8;">Resumo do Carrinho</div>
+            <strong id="floating-total">0 Kz</strong>
+        </div>
+        <span>Ver Carrinho (<span id="floating-count">0</span>)</span>
+    </div>
+</div>
+
+<!-- SECÇÃO DO CARRINHO -->
+<div id="carrinho" class="section">
+    <div class="container">
+        <div class="box">
+            <h3>O Seu Carrinho — MP Vendas</h3>
+            <div id="cart-items" style="margin: 14px 0;"></div>
+
+            <div class="form-group">
+                <label>Zona de Entrega (Taxa automática):</label>
+                <select id="delivery-zone" onchange="updateCartUI()">
+                    <option value="0">Levantamento na Loja (Grátis)</option>
+                    <option value="1500">Centro da Cidade (+ 1.500 Kz)</option>
+                    <option value="2500">Zonas Arredores (+ 2.500 Kz)</option>
+                    <option value="4000">Outras Zonas (+ 4.000 Kz)</option>
+                </select>
+            </div>
+
+            <div class="summary-line">
+                <span>Subtotal dos produtos:</span>
+                <span id="cart-subtotal">0 Kz</span>
+            </div>
+            <div class="summary-line">
+                <span>Taxa de entrega:</span>
+                <span id="cart-delivery">0 Kz</span>
+            </div>
+
+            <div class="total-row">
+                <span>Total a Pagar:</span>
+                <span id="cart-total">0 Kz</span>
+            </div>
+
+            <button class="btn-primary btn-whatsapp" onclick="checkoutWhatsApp()">Finalizar Pedido no WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<!-- SECÇÃO DO ASSISTENTE IA -->
+<div id="ia" class="section">
+    <div class="container">
+        <div class="box">
+            <h3>Assistente Inteligente — MP Vendas</h3>
+            <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px;">
+                Pergunte diretamente sobre produtos, preços, entregas, WhatsApp (+244 976 234 420) ou dúvidas gerais.
+            </p>
+
+            <div class="quick-prompts">
+                <button class="quick-chip" onclick="sendQuickPrompt('Quais são os produtos e preços?')">Produtos e preços</button>
+                <button class="quick-chip" onclick="sendQuickPrompt('Como funciona a entrega e as taxas?')">Taxas de entrega</button>
+                <button class="quick-chip" onclick="sendQuickPrompt('Qual é o contacto do WhatsApp?')">WhatsApp</button>
+            </div>
+
+            <div id="ai-chat-box" class="chat-box">
+                <div class="msg msg-bot">Olá! Sou o assistente da MP Vendas. Diga diretamente o que precisa — posso indicar produtos do catálogo, explicar as taxas de entrega ou responder à sua dúvida.</div>
+            </div>
+
+            <div class="chat-input-row">
+                <input type="text" id="ai-input" placeholder="Escreva a sua pergunta..." onkeydown="if(event.key==='Enter') askAI()">
+                <button onclick="askAI()">Enviar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SECÇÃO DE AUTENTICAÇÃO DO ADM -->
+<div id="adm-login" class="section">
+    <div class="container">
+        <div class="box">
+            <h3>Acesso Restrito — Painel ADM</h3>
+            <div class="security-banner">
+                <strong>Área exclusiva do proprietário da MP Vendas.</strong><br>
+                Credenciais cifradas (SHA-256). Após 3 tentativas falhadas, o acesso bloqueia temporariamente.
+            </div>
+
+            <div class="form-group">
+                <label>E-mail Autorizado do ADM</label>
+                <input type="email" id="adm-email" autocomplete="off" placeholder="Introduza o e-mail do administrador">
+            </div>
+            <div class="form-group">
+                <label>Senha de Acesso</label>
+                <input type="password" id="adm-password" autocomplete="new-password" placeholder="Introduza a senha">
+            </div>
+
+            <button class="btn-primary" id="btn-login-submit" onclick="loginAdmin()">Autenticar e Entrar</button>
+            <div id="lockout-msg" class="warning-box"></div>
+        </div>
+    </div>
+</div>
+
+<!-- SECÇÃO PAINEL ADMINISTRATIVO -->
+<div id="adm" class="section">
+    <div class="container">
+        <div class="box">
+            <div class="box-header">
+                <h3>Painel ADM — MP Vendas</h3>
+                <div>
+                    <button class="btn-secondary" onclick="changeAdminCredentials()">Alterar Credenciais</button>
+                    <button class="btn-secondary" onclick="logoutAdmin()">Bloquear / Sair</button>
+                </div>
+            </div>
+            <div id="adm-session-info" class="auth-status"></div>
+            <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">Cadastre novos produtos e atualize o catálogo diário. A sessão bloqueia automaticamente após 10 minutos sem atividade.</p>
+
+            <div class="form-group">
+                <label>Nome do Produto</label>
+                <input type="text" id="prod-name" placeholder="Ex: Relógio Smart Pro">
+            </div>
+            <div class="form-group">
+                <label>Preço (Kz)</label>
+                <input type="number" id="prod-price" placeholder="Ex: 15000">
+            </div>
+            <div class="form-group">
+                <label>Categoria</label>
+                <select id="prod-cat">
+                    <option value="Novidades">Novidades</option>
+                    <option value="Eletrónicos">Eletrónicos</option>
+                    <option value="Moda">Moda</option>
+                    <option value="Casa">Casa</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Link da Imagem (URL)</label>
+                <input type="text" id="prod-img" placeholder="Cole o link da foto ou deixe em branco">
+            </div>
+
+            <button class="btn-primary" onclick="addProduct()">Publicar Produto na MP Vendas</button>
+
+            <hr style="margin: 18px 0; border: none; border-top: 1px solid var(--border);">
+            <h4 style="font-size: 0.92rem; color: var(--navy); margin-bottom: 6px;">Conhecimento Global (Endpoint Externo Opcional)</h4>
+            <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 10px;">
+                Opcional: informe um URL de serviço backend próprio que receba <code>{ "prompt": "..." }</code> e devolva <code>{ "reply": "..." }</code> para respostas globais fora do catálogo.
+            </p>
+            <div class="form-group">
+                <label>URL do Endpoint de IA (HTTPS)</label>
+                <input type="url" id="ai-endpoint-url" placeholder="https://seu-servico.com/api/chat">
+            </div>
+            <button class="btn-secondary" onclick="saveAiEndpoint()">Guardar Endpoint IA</button>
+        </div>
+
+        <div class="box">
+            <h3>Produtos Ativos no Catálogo</h3>
+            <div id="admin-products-list" style="margin-top: 10px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const WHATSAPP_NUMBER = "244976234420";
+
+    // E-mail inicial: admin@mpvendas.com | Senha inicial: MP@Vendas2026#
+    const DEFAULT_EMAIL_HASH = "598c070954f72f492ad5fc3c9551b8daaeab3e3336b458807785d8b59b297075";
+    const DEFAULT_PASS_HASH  = "a078125eaebb1a637461eb3b6b31cb86115c585a25cc6a4d46e57a21548aba1b";
+    const SALT = "MP_VENDAS_SEC_SALT_2026";
+
+    let sessionToken = null;
+    let activeAdminEmail = "";
+    let inactivityTimer = null;
+    const INACTIVITY_LIMIT_MS = 10 * 60 * 1000;
+    const MAX_ATTEMPTS = 3;
+    const LOCKOUT_TIME_MS = 5 * 60 * 1000;
+
+    async function sha256(text) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(SALT + text);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function getStoredHashes() {
+        const saved = JSON.parse(localStorage.getItem("mp_vendas_sec_hashes"));
+        return {
+            emailHash: (saved && saved.emailHash) ? saved.emailHash : DEFAULT_EMAIL_HASH,
+            passHash: (saved && saved.passHash) ? saved.passHash : DEFAULT_PASS_HASH
+        };
+    }
+
+    function isSessionValid() {
+        return typeof sessionToken === "string" && sessionToken.length === 64;
+    }
+
+    function resetInactivityTimer() {
+        if (!isSessionValid()) return;
+        clearTimeout(inactivityTimer);
+        inactivityTimer = setTimeout(() => {
+            logoutAdmin(true);
+        }, INACTIVITY_LIMIT_MS);
+    }
+
+    function checkLockout() {
+        const lockUntil = Number(localStorage.getItem("mp_vendas_lock_until") || 0);
+        const now = Date.now();
+        const msgBox = document.getElementById("lockout-msg");
+        if (lockUntil > now) {
+            const mins = Math.ceil((lockUntil - now) / 60000);
+            msgBox.style.display = "block";
+            msgBox.textContent = `Acesso bloqueado por segurança após tentativas incorretas. Tente novamente dentro de ${mins} minuto(s).`;
+            return true;
+        }
+        msgBox.style.display = "none";
+        return false;
+    }
+
+    function accessAdmin(btn) {
+        if (isSessionValid()) {
+            resetInactivityTimer();
+            updateAdminSessionInfo();
+            loadAiEndpointInput();
+            showSection("adm", btn);
+            return;
+        }
+        checkLockout();
+        showSection("adm-login", btn);
+    }
+
+    async function loginAdmin() {
+        if (checkLockout()) return;
+
+        const emailInput = document.getElementById("adm-email").value.trim().toLowerCase();
+        const passInput = document.getElementById("adm-password").value;
+
+        if (!emailInput || !passInput) {
+            return alert("Introduza o e-mail autorizado e a senha.");
+        }
+
+        const inputEmailHash = await sha256(emailInput);
+        const inputPassHash = await sha256(passInput);
+        const stored = getStoredHashes();
+
+        if (inputEmailHash === stored.emailHash && inputPassHash === stored.passHash) {
+            localStorage.removeItem("mp_vendas_failed_attempts");
+            localStorage.removeItem("mp_vendas_lock_until");
+
+            const rand = new Uint8Array(32);
+            crypto.getRandomValues(rand);
+            sessionToken = Array.from(rand).map(b => b.toString(16).padStart(2, "0")).join("");
+            activeAdminEmail = emailInput;
+
+            document.getElementById("adm-email").value = "";
+            document.getElementById("adm-password").value = "";
+            updateAdminSessionInfo();
+            loadAiEndpointInput();
+            resetInactivityTimer();
+            showSection("adm", document.getElementById("btn-adm"));
+        } else {
+            document.getElementById("adm-password").value = "";
+            let attempts = Number(localStorage.getItem("mp_vendas_failed_attempts") || 0) + 1;
+            localStorage.setItem("mp_vendas_failed_attempts", attempts);
+
+            if (attempts >= MAX_ATTEMPTS) {
+                localStorage.setItem("mp_vendas_lock_until", Date.now() + LOCKOUT_TIME_MS);
+                localStorage.removeItem("mp_vendas_failed_attempts");
+                checkLockout();
+            } else {
+                alert(`Credenciais inválidas. Restam ${MAX_ATTEMPTS - attempts} tentativa(s) antes do bloqueio temporário.`);
+            }
+        }
+    }
+
+    function updateAdminSessionInfo() {
+        const el = document.getElementById("adm-session-info");
+        if (el && activeAdminEmail) {
+            el.textContent = `Sessão protegida ativa: ${activeAdminEmail}`;
+        }
+    }
+
+    function loadAiEndpointInput() {
+        const input = document.getElementById("ai-endpoint-url");
+        if (input) {
+            input.value = localStorage.getItem("mp_vendas_ai_endpoint") || "";
+        }
+    }
+
+    function saveAiEndpoint() {
+        if (!isSessionValid()) return logoutAdmin();
+        resetInactivityTimer();
+        const url = document.getElementById("ai-endpoint-url").value.trim();
+        if (url && !url.startsWith("https://")) {
+            return alert("Por segurança, use um endereço HTTPS válido.");
+        }
+        localStorage.setItem("mp_vendas_ai_endpoint", url);
+        alert(url ? "Endpoint de IA guardado." : "Endpoint externo removido.");
+    }
+
+    async function changeAdminCredentials() {
+        if (!isSessionValid()) return logoutAdmin();
+        resetInactivityTimer();
+
+        const currentPass = prompt("Confirme a sua senha atual:");
+        if (!currentPass) return;
+
+        const stored = getStoredHashes();
+        if ((await sha256(currentPass)) !== stored.passHash) {
+            return alert("Senha atual incorreta.");
+        }
+
+        const newEmail = prompt("Novo e-mail exclusivo do administrador:");
+        if (!newEmail || !newEmail.includes("@") || !newEmail.includes(".")) {
+            return alert("Introduza um e-mail válido.");
+        }
+
+        const newPass = prompt("Nova senha forte (mínimo 8 caracteres, com letras e números):");
+        if (!newPass || newPass.trim().length < 8) {
+            return alert("Por segurança, a nova senha deve ter pelo menos 8 caracteres.");
+        }
+
+        const newEmailHash = await sha256(newEmail.trim().toLowerCase());
+        const newPassHash = await sha256(newPass.trim());
+
+        localStorage.setItem("mp_vendas_sec_hashes", JSON.stringify({
+            emailHash: newEmailHash,
+            passHash: newPassHash
+        }));
+
+        activeAdminEmail = newEmail.trim().toLowerCase();
+        updateAdminSessionInfo();
+        alert("Credenciais cifradas atualizadas com sucesso.");
+    }
+
+    function logoutAdmin(expired = false) {
+        sessionToken = null;
+        activeAdminEmail = "";
+        clearTimeout(inactivityTimer);
+        showSection("loja", document.getElementById("btn-loja"));
+        if (expired) {
+            alert("Sessão ADM encerrada automaticamente por inatividade.");
+        }
+    }
+
+    const defaultProducts = [
+        { id: 1, name: "Fones Bluetooth Pro", price: 12000, category: "Novidades", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" },
+        { id: 2, name: "Smartwatch Série 8", price: 25000, category: "Eletrónicos", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" },
+        { id: 3, name: "Ténis Urbano Casual", price: 18500, category: "Moda", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" },
+        { id: 4, name: "Candeeiro Mesa Moderno", price: 9500, category: "Casa", img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400" }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("mp_vendas_products")) || defaultProducts;
+    let cart = [];
+    let currentFilter = "Todos";
+
+    function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderProducts() {
+        const list = document.getElementById("products-list");
+        const searchEl = document.getElementById("search-input");
+        const term = searchEl ? searchEl.value.trim().toLowerCase() : "";
+
+        list.innerHTML = "";
+        const filtered = products.filter(p => {
+            const matchCat = currentFilter === "Todos" || p.category === currentFilter;
+            const matchSearch = !term || p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term);
+            return matchCat && matchSearch;
+        });
+
+        document.getElementById("products-count-label").innerText = `${filtered.length} ${filtered.length === 1 ? "item" : "itens"}`;
+
+        if (filtered.length === 0) {
+            list.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px 0;">Nenhum produto encontrado nesta categoria ou pesquisa.</p>`;
+        }
+
+        filtered.forEach(p => {
+            list.innerHTML += `
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <span class="badge">${escapeHTML(p.category)}</span>
+                        <img src="${escapeHTML(p.img || 'https://via.placeholder.com/300x200?text=MP+Vendas')}" alt="${escapeHTML(p.name)}">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">${escapeHTML(p.name)}</div>
+                        <div class="card-price">${Number(p.price).toLocaleString()} Kz</div>
+                        <button class="add-btn" onclick="addToCart(${p.id})">+ Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            `;
+        });
+        renderAdminList();
+    }
+
+    function filterProducts(cat, btn) {
+        currentFilter = cat;
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts();
+    }
+
+    function addToCart(id) {
+        const prod = products.find(p => p.id === id);
+        if (!prod) return;
+        cart.push(prod);
+        updateCartUI();
+        alert(`"${prod.name}" adicionado ao carrinho da MP Vendas!`);
+    }
+
+    function updateCartUI() {
+        document.getElementById("cart-count").innerText = cart.length;
+        document.getElementById("floating-count").innerText = cart.length;
+
+        const container = document.getElementById("cart-items");
+        container.innerHTML = cart.length === 0 ? '<p style="color:var(--muted);">O carrinho está vazio.</p>' : "";
+
+        let subtotal = 0;
+        cart.forEach((item, index) => {
+            subtotal += Number(item.price);
+            container.innerHTML += `
+                <div class="cart-item">
+                    <span>${escapeHTML(item.name)}</span>
+                    <span>
+                        <strong>${Number(item.price).toLocaleString()} Kz</strong>
+                        <button onclick="removeFromCart(${index})" style="color:var(--danger);border:none;background:none;margin-left:8px;font-weight:700;cursor:pointer;">X</button>
+                    </span>
+                </div>
+            `;
+        });
+
+        const delivery = cart.length === 0 ? 0 : Number(document.getElementById("delivery-zone").value);
+        const total = subtotal + delivery;
+
+        document.getElementById("cart-subtotal").innerText = `${subtotal.toLocaleString()} Kz`;
+        document.getElementById("cart-delivery").innerText = `${delivery.toLocaleString()} Kz`;
+        document.getElementById("cart-total").innerText = `${total.toLocaleString()} Kz`;
+        document.getElementById("floating-total").innerText = `${total.toLocaleString()} Kz`;
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    }
+
+    function checkoutWhatsApp() {
+        if (cart.length === 0) return alert("Adicione produtos primeiro!");
+        const zoneSelect = document.getElementById("delivery-zone");
+        const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
+        const subtotal = document.getElementById("cart-subtotal").innerText;
+        const total = document.getElementById("cart-total").innerText;
+
+        let msg = "Olá *MP Vendas*! Gostaria de fazer o seguinte pedido:%0A%0A";
+        cart.forEach(item => {
+            msg += `- ${encodeURIComponent(item.name)} (${Number(item.price).toLocaleString()} Kz)%0A`;
+        });
+        msg += `%0A*Subtotal:* ${encodeURIComponent(subtotal)}%0A*Entrega:* ${encodeURIComponent(zoneText)}%0A*Total:* ${encodeURIComponent(total)}`;
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function appendChatMessage(text, sender) {
+        const box = document.getElementById("ai-chat-box");
+        const div = document.createElement("div");
+        div.className = `msg msg-${sender}`;
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+        return div;
+    }
+
+    function buildStoreAnswer(query) {
+        const q = query.toLowerCase();
+
+        const matchedProducts = products.filter(p =>
+            q.includes(p.name.toLowerCase()) ||
+            p.name.toLowerCase().split(" ").some(word => word.length > 3 && q.includes(word.toLowerCase()))
+        );
+
+        if (matchedProducts.length > 0 && (q.includes("preço") || q.includes("preco") || q.includes("quanto") || q.includes("custa") || q.includes("valor") || q.includes("comprar") || matchedProducts.length === 1)) {
+            return matchedProducts.map(p =>
+                `• ${p.name} (${p.category}): ${Number(p.price).toLocaleString()} Kz`
+            ).join("\n") + "\n\nPode adicionar na aba Loja e finalizar no WhatsApp (+244 976 234 420).";
+        }
+
+        if (q.includes("entrega") || q.includes("taxa") || q.includes("zona") || q.includes("frete")) {
+            return "Taxas de entrega da MP Vendas:\n• Levantamento na Loja: Grátis (0 Kz)\n• Centro da Cidade: + 1.500 Kz\n• Zonas Arredores: + 2.500 Kz\n• Outras Zonas: + 4.000 Kz\n\nO total é calculado automaticamente no Carrinho.";
+        }
+
+        if (q.includes("whatsapp") || q.includes("contacto") || q.includes("contato") || q.includes("telefone") || q.includes("falar")) {
+            return "O WhatsApp oficial da MP Vendas é +244 976 234 420. Você pode enviar seu carrinho pronto ou falar diretamente pelo botão na Loja.";
+        }
+
+        if (q.includes("produto") || q.includes("catálogo") || q.includes("catalogo") || q.includes("categoria") || q.includes("tem")) {
+            if (!products.length) return "Não há produtos cadastrados no momento.";
+            const listText = products.slice(0, 8).map(p => `• ${p.name} — ${Number(p.price).toLocaleString()} Kz (${p.category})`).join("\n");
+            return `Produtos disponíveis na MP Vendas:\n${listText}`;
+        }
+
+        return null;
+    }
+
+    function sendQuickPrompt(text) {
+        document.getElementById("ai-input").value = text;
+        askAI();
+    }
+
+    async function askAI() {
+        const input = document.getElementById("ai-input");
+        const promptText = input.value.trim();
+        if (!promptText) return;
+
+        appendChatMessage(promptText, "user");
+        input.value = "";
+
+        const storeReply = buildStoreAnswer(promptText);
+        if (storeReply) {
+            appendChatMessage(storeReply, "bot");
+            return;
+        }
+
+        const endpoint = localStorage.getItem("mp_vendas_ai_endpoint") || "";
+        if (endpoint) {
+            const loadingMsg = appendChatMessage("A consultar conhecimento global...", "bot");
+            try {
+                const res = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        prompt: promptText,
+                        storeContext: {
+                            name: "MP Vendas",
+                            whatsapp: "+244 976 234 420",
+                            products: products.map(p => ({ name: p.name, price: p.price, category: p.category }))
+                        }
+                    })
+                });
+                const data = await res.json();
+                loadingMsg.textContent = data.reply || "Não foi possível obter uma resposta do serviço de IA.";
+            } catch (err) {
+                loadingMsg.textContent = "Não consegui ligar ao serviço externo de IA agora. Para pedidos e atendimento da MP Vendas, fale no WhatsApp +244 976 234 420.";
+            }
+            return;
+        }
+
+        appendChatMessage(
+            "Para perguntas fora do catálogo local com conhecimento global, ligue um endpoint HTTPS na secção ADM.\n\nSobre a MP Vendas, pergunte por produtos, preços, taxas de entrega ou WhatsApp (+244 976 234 420).",
+            "bot"
+        );
+    }
+
+    function addProduct() {
+        if (!isSessionValid()) {
+            alert("Acesso negado. Apenas o administrador autenticado pode alterar o catálogo.");
+            return logoutAdmin();
+        }
+        resetInactivityTimer();
+
+        const name = document.getElementById("prod-name").value.trim();
+        const price = document.getElementById("prod-price").value;
+        const category = document.getElementById("prod-cat").value;
+        const img = document.getElementById("prod-img").value.trim();
+
+        if (!name || !price || Number(price) <= 0) return alert("Preencha o nome e um preço válido!");
+
+        const newProd = { id: Date.now(), name, price: Number(price), category, img };
+        products.unshift(newProd);
+        localStorage.setItem("mp_vendas_products", JSON.stringify(products));
+
+        document.getElementById("prod-name").value = "";
+        document.getElementById("prod-price").value = "";
+        document.getElementById("prod-img").value = "";
+
+        renderProducts();
+        alert("Produto publicado na MP Vendas com sucesso!");
+    }
+
+    function deleteProduct(id) {
+        if (!isSessionValid()) {
+            alert("Acesso negado. Apenas o administrador autenticado pode remover produtos.");
+            return logoutAdmin();
+        }
+        resetInactivityTimer();
+
+        products = products.filter(p => p.id !== id);
+        localStorage.setItem("mp_vendas_products", JSON.stringify(products));
+        renderProducts();
+    }
+
+    function renderAdminList() {
+        const adminList = document.getElementById("admin-products-list");
+        adminList.innerHTML = "";
+        products.forEach(p => {
+            adminList.innerHTML += `
+                <div class="cart-item">
+                    <span>${escapeHTML(p.name)} (${escapeHTML(p.category)})</span>
+                    <button onclick="deleteProduct(${p.id})" style="background:var(--danger);color:#fff;border:none;padding:5px 10px;border-radius:6px;font-weight:600;cursor:pointer;">Apagar</button>
+                </div>
+            `;
+        });
+    }
+
+    function showSection(id, btn) {
+        if (id === "adm" && !isSessionValid()) {
+            id = "adm-login";
+        }
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        document.querySelectorAll(".nav-btns button").forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        else if (id === "adm" || id === "adm-login") document.getElementById("btn-adm").classList.add("active");
+    }
+
+    ["click", "keydown", "touchstart"].forEach(evt => {
+        document.addEventListener(evt, () => {
+            if (isSessionValid()) resetInactivityTimer();
+        }, { passive: true });
+    });
+
+    renderProducts();
+    updateCartUI();
+
+    // Demo 3D de 30 segundos no topo da loja
+    const DEMO_DURATION_SEC = 30;
+    let demoElapsed = 0;
+    let demoPlaying = true;
+
+    const demoSteps = [
+        {
+            at: 0,
+            caption: "Passo 1: O cliente explora o catálogo da MP Vendas e adiciona o produto ao carrinho.",
+            clientAct: "Escolhe produto",
+            storeAct: "Catálogo ativo",
+            active: "char-cliente"
+        },
+        {
+            at: 10,
+            caption: "Passo 2: O carrinho calcula automaticamente a taxa de entrega conforme a zona escolhida.",
+            clientAct: "Seleciona zona",
+            storeAct: "Calcula taxa",
+            active: "char-loja"
+        },
+        {
+            at: 20,
+            caption: "Passo 3: Pedido enviado direto para o WhatsApp (+244 976 234 420) para confirmação rápida.",
+            clientAct: "Envia no WhatsApp",
+            storeAct: "Recebe pedido",
+            active: "char-cliente"
+        }
+    ];
+
+    function updateDemo3DUI() {
+        const timerEl = document.getElementById("demo-timer-label");
+        const captionEl = document.getElementById("demo-caption-text");
+        const clientActEl = document.getElementById("action-cliente");
+        const storeActEl = document.getElementById("action-loja");
+        const charClient = document.getElementById("char-cliente");
+        const charStore = document.getElementById("char-loja");
+        if (!timerEl || !captionEl) return;
+
+        const shownSec = String(demoElapsed).padStart(2, "0");
+        timerEl.textContent = `${shownSec}s / 30s`;
+
+        let currentStep = demoSteps[0];
+        for (const step of demoSteps) {
+            if (demoElapsed >= step.at) currentStep = step;
+        }
+
+        captionEl.textContent = currentStep.caption;
+        clientActEl.textContent = currentStep.clientAct;
+        storeActEl.textContent = currentStep.storeAct;
+
+        charClient.classList.toggle("active-step", currentStep.active === "char-cliente");
+        charStore.classList.toggle("active-step", currentStep.active === "char-loja");
+    }
+
+    function toggleDemo3D() {
+        demoPlaying = !demoPlaying;
+        const btn = document.getElementById("btn-toggle-demo");
+        if (btn) btn.textContent = demoPlaying ? "Pausar Demo" : "Reproduzir Demo";
+    }
+
+    function restartDemo3D() {
+        demoElapsed = 0;
+        demoPlaying = true;
+        const btn = document.getElementById("btn-toggle-demo");
+        if (btn) btn.textContent = "Pausar Demo";
+        updateDemo3DUI();
+    }
+
+    setInterval(() => {
+        if (!demoPlaying) return;
+        demoElapsed += 1;
+        if (demoElapsed > DEMO_DURATION_SEC) {
+            demoElapsed = 0;
+        }
+        updateDemo3DUI();
+    }, 1000);
+
+    updateDemo3DUI();
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+    }
+</script>
+</body>
+</html>
